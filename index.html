@@ -7,8 +7,8 @@
 <style>
 :root{--bg:#eef1ec;--card:#fff;--ink:#1d2a22;--mute:#6b7a70;--green:#2f8f5b;--amber:#e09b2d;--red:#d2513f;--line:#e3e8e2;--accent:#e8f4ec}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#cfd8d1;color:var(--ink);display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px}
-.phone{width:390px;max-width:100%;height:800px;max-height:calc(100vh - 32px);background:var(--bg);border-radius:40px;border:10px solid #1b1f1c;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#cfd8d1;color:var(--ink);display:flex;justify-content:center;align-items:center;gap:40px;min-height:100vh;padding:16px}
+.phone{width:390px;max-width:100%;height:800px;max-height:calc(100vh - 32px);background:var(--bg);border-radius:40px;border:10px solid #1b1f1c;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25);flex-shrink:0}
 .status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:13px;font-weight:600}
 .screen{flex:1;overflow-y:auto;padding:4px 18px 90px;display:none}
 .screen.active{display:block;animation:fade .25s}
@@ -22,15 +22,19 @@ h1{font-size:26px;margin:6px 0 2px}h2{font-size:18px;margin:18px 0 10px}
 .name{font-weight:600}
 .meta{font-size:12px;color:var(--mute)}
 .pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
-.p-red{background:#fbe4e0;color:var(--red)}.p-amber{background:#fbefd9;color:#a8701a}.p-green{background:#dff1e6;color:var(--green)}
+.p-red{background:#fbe4e0;color:var(--red)}.p-amber{background:#fbefd9;color:#a8701a}.p-green{background:#dff1e6;color:var(--green)}.p-grey{background:#eceeed;color:var(--mute)}
 .bar{height:6px;background:var(--line);border-radius:6px;margin-top:8px;overflow:hidden}.bar>i{display:block;height:100%;border-radius:6px}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--mute);margin:-4px 0 10px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:600;background:var(--green);color:#fff;cursor:pointer;margin-top:10px}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.mini{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.mini.on{background:var(--accent);border-color:#bfe0cb;color:var(--green);font-weight:700}
 .tabbar{position:absolute;bottom:0;left:0;right:0;height:74px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:10px}
 .tab{background:none;border:0;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mute);cursor:pointer;gap:2px}
 .tab span{font-size:22px}.tab.on{color:var(--green);font-weight:700}
 .fab{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;font-size:30px;border:0;margin-top:-30px;box-shadow:0 6px 16px rgba(47,143,91,.4);cursor:pointer}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:13px;cursor:pointer;white-space:nowrap}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .hero{background:linear-gradient(135deg,#2f8f5b,#4bb07a);color:#fff;border-radius:20px;padding:16px;margin:12px 0}
@@ -42,25 +46,77 @@ h1{font-size:26px;margin:6px 0 2px}h2{font-size:18px;margin:18px 0 10px}
 .back{background:none;border:0;font-size:15px;color:var(--green);cursor:pointer;padding:6px 0;font-weight:600}
 .why{background:var(--accent);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:8px}
 .tip{font-size:12px;color:var(--mute);text-align:center;margin-top:8px}
-.scanbox{height:280px;border-radius:20px;background:#1b1f1c;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#9fb;font-size:14px}
+.banner{display:flex;align-items:center;gap:8px;background:#fff6e5;border:1px solid #f3dcaa;border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+.banner button{margin-left:auto}
+.empty{text-align:center;color:var(--mute);font-size:14px;padding:30px 10px}
+.scanbox{height:240px;border-radius:20px;background:#1b1f1c;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#9fb;font-size:14px}
 .scanbox:before{content:"";position:absolute;inset:30px;border:3px dashed #4bb07a;border-radius:14px}
 .scanline{position:absolute;left:30px;right:30px;height:3px;background:#4bb07a;animation:scan 1.8s infinite alternate;box-shadow:0 0 12px #4bb07a}
-@keyframes scan{from{top:30px}to{top:247px}}
-.toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-.sw{width:44px;height:26px;border-radius:99px;background:var(--green);position:relative;cursor:pointer}.sw:after{content:"";position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:2px;right:2px;transition:.2s}
+@keyframes scan{from{top:30px}to{top:207px}}
+.seg{display:flex;background:#dde3de;border-radius:12px;padding:3px;margin:12px 0}
+.seg button{flex:1;border:0;background:none;padding:9px;border-radius:10px;font-size:14px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:#fff;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+label.f{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+input.in,select.in{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:15px;background:#fff;color:var(--ink)}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;gap:10px}
+.sw{width:44px;height:26px;border-radius:99px;background:var(--green);position:relative;cursor:pointer;flex-shrink:0}.sw:after{content:"";position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:2px;right:2px;transition:.2s}
 .sw.off{background:#ccc}.sw.off:after{right:20px}
-.toast{position:absolute;left:20px;right:20px;bottom:90px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}
+.stepper{display:flex;align-items:center;gap:10px}.stepper button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.score{display:grid;grid-template-columns:86px 1fr 34px;gap:8px;align-items:center;font-size:12px;margin-top:8px}
+.score .bar{margin:0}
+.step{font-size:20px;line-height:1.45;min-height:150px;display:flex;align-items:center}
+.check{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border:0}.check .box{width:22px;height:22px;border-radius:7px;border:2px solid #c4cfc7;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0}
+.check.done .box{background:var(--green);border-color:var(--green)}.check.done .grow{text-decoration:line-through;color:var(--mute)}
+.iconbtn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:18px;cursor:pointer;position:relative}
+.iconbtn sup{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font-size:10px;border-radius:99px;padding:1px 5px}
+.toast{position:absolute;left:20px;right:20px;bottom:90px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:6}
 .toast.show{opacity:1}
 .onb{position:absolute;inset:0;background:var(--bg);z-index:5;display:flex;flex-direction:column;justify-content:center;padding:30px;text-align:center}
 .onb .big{font-size:80px}
 .dots{display:flex;gap:6px;justify-content:center;margin:20px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#c4cfc7}.dots i.on{background:var(--green);width:22px;border-radius:8px}
 svg text{font-size:10px;fill:var(--mute)}
 .badge-ai{display:inline-block;font-size:10px;font-weight:700;background:#ece5fb;color:#6a4bc4;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
+/* desktop companion panel */
+.side{display:none;max-width:360px}
+.side h1{font-size:30px}.side ul{margin:10px 0 0 18px;font-size:14px;line-height:1.6}.side .card{margin-top:14px}
+.side a{color:var(--green);cursor:pointer;font-weight:600;text-decoration:none}
+@media(min-width:900px){.side{display:block}}
+@media(max-width:500px){body{padding:0}.phone{width:100%;height:100vh;height:100dvh;max-height:none;border:0;border-radius:0}}
+[role=button]:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4bb07a;outline-offset:2px}
 </style>
 </head>
 <body>
+<aside class="side">
+  <h1>🥬 Fridgecast</h1>
+  <p class="sub">A weather forecast for the food in your fridge. It predicts when each item will spoil and recommends recipes that use it in time.</p>
+  <div class="card">
+    <div class="name">Try it</div>
+    <ul>
+      <li><a href="#" onclick="go('home');return false">Fridge</a>: tap an item to see its forecast</li>
+      <li><a href="#" onclick="go('recipes');return false">Recipes</a>: filter, open, start cooking</li>
+      <li><a href="#" onclick="go('add');return false">Add</a>: scan a receipt or add by hand</li>
+      <li><a href="#" onclick="go('shop');return false">Shopping list</a>: missing ingredients</li>
+      <li><a href="#" onclick="go('profile');return false">Settings</a>: fridge temperature, allergies</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="name">New in V2</div>
+    <ul>
+      <li>Recipe filters actually filter</li>
+      <li>Step-by-step cooking mode</li>
+      <li>Add &amp; edit groceries manually</li>
+      <li>Shopping list &amp; pantry staples</li>
+      <li>Allergy / dislike filters</li>
+      <li>"Why this match %" breakdown</li>
+      <li>Adjustable fridge temperature</li>
+    </ul>
+  </div>
+  <p class="tip" style="text-align:left">Interactive mockup: all data is simulated.</p>
+</aside>
+
 <div class="phone">
-  <div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+  <div class="status"><span id="clock">9:41</span><span>●●● 🔋</span></div>
 
   <!-- Onboarding -->
   <div class="onb" id="onb">
@@ -74,22 +130,26 @@ svg text{font-size:10px;fill:var(--mute)}
 
   <!-- Home / Fridge -->
   <section class="screen active" id="home">
-    <p class="sub">Good evening, Alex</p>
-    <h1>Your fridge forecast</h1>
+    <div class="row" style="align-items:flex-start">
+      <div class="grow"><p class="sub" id="greet"></p><h1>Your fridge forecast</h1></div>
+      <button class="iconbtn" onclick="go('shop')" aria-label="Shopping list">🛒<sup id="shopCount" hidden></sup></button>
+    </div>
     <div class="hero">
       <div style="font-size:13px;opacity:.9">This week you've saved</div>
       <b>€14.20</b> <span style="opacity:.9">· 2.1 kg of food</span>
-      <div style="font-size:13px;margin-top:6px;opacity:.9">3 items need attention in the next 48h</div>
+      <div style="font-size:13px;margin-top:6px;opacity:.9" id="heroNote"></div>
     </div>
     <div class="chips" id="filters">
       <button class="chip on" data-f="all">All</button>
       <button class="chip" data-f="soon">Use soon</button>
       <button class="chip" data-f="fridge">Fridge</button>
       <button class="chip" data-f="pantry">Pantry</button>
+      <button class="chip" data-f="freezer">Freezer</button>
     </div>
     <h2>Sorted by predicted spoilage</h2>
+    <div class="legend"><span>Bar = freshness left:</span><span><i style="background:var(--red)"></i>≤2 days</span><span><i style="background:var(--amber)"></i>this week</span><span><i style="background:var(--green)"></i>fresh</span></div>
     <div id="itemList"></div>
-    <p class="tip">Tap any item to see its forecast</p>
+    <p class="tip">Tap any item to see its forecast or edit it</p>
   </section>
 
   <!-- Item detail -->
@@ -112,7 +172,15 @@ svg text{font-size:10px;fill:var(--mute)}
       <div class="name">Extend its life</div>
       <div class="meta" id="dTip" style="margin-top:4px"></div>
     </div>
-    <button class="btn" onclick="go('recipes')">See recipes that use it</button>
+    <div class="card">
+      <div class="name">Edit item</div>
+      <label class="f">Stored in</label>
+      <div class="chips" id="dLoc"></div>
+      <label class="f">Opened?</label>
+      <div class="chips" id="dOpen"></div>
+      <div class="meta" style="margin-top:8px">Changing these updates the forecast instantly.</div>
+    </div>
+    <button class="btn" onclick="recipesFor(cur.n)">See recipes that use it</button>
     <div class="row" style="gap:8px">
       <button class="btn ghost" onclick="markUsed()">✓ Used it</button>
       <button class="btn ghost" onclick="markTossed()">🗑 Tossed it</button>
@@ -123,10 +191,11 @@ svg text{font-size:10px;fill:var(--mute)}
   <!-- Recipes -->
   <section class="screen" id="recipes">
     <h1>Cook before it spoils</h1>
-    <p class="sub">Recommended for you — ranked by what's expiring and what you like.</p>
+    <p class="sub">Recommended for you — ranked by what's expiring, what you have and what you like.</p>
     <div class="chips" style="margin:12px 0" id="rFilters">
-      <button class="chip on">For you</button><button class="chip">Under 20 min</button><button class="chip">Vegetarian</button><button class="chip">Uses 3+ items</button>
+      <button class="chip on" data-r="all">For you</button><button class="chip" data-r="quick">Under 20 min</button><button class="chip" data-r="veg">Vegetarian</button><button class="chip" data-r="three">Uses 3+ items</button>
     </div>
+    <div id="rBanner"></div>
     <div id="recipeList"></div>
   </section>
 
@@ -136,22 +205,68 @@ svg text{font-size:10px;fill:var(--mute)}
     <div class="card recipe"><div class="img" id="rImg"></div>
       <div class="body"><h1 id="rName" style="font-size:22px"></h1><div class="meta" id="rMeta"></div>
         <div class="why" id="rWhy"></div></div></div>
+    <div class="card">
+      <div class="row"><div class="grow name">Why <span id="rPct"></span> match?</div><span class="badge-ai">Recommender</span></div>
+      <div id="rScore"></div>
+    </div>
     <h2>Ingredients</h2>
     <div class="card" id="rIng"></div>
-    <button class="btn" onclick="cook()">Start cooking</button>
+    <button class="btn ghost" id="rMissing" onclick="addMissing()">🛒 Add missing to shopping list</button>
+    <button class="btn" onclick="startCook()">Start cooking</button>
     <div class="row" style="gap:8px">
-      <button class="btn ghost" onclick="toast('👍 We\'ll show more like this')">More like this</button>
-      <button class="btn ghost" onclick="toast('👎 Got it — fewer like this')">Not for me</button>
+      <button class="btn ghost" onclick="rate(1)">👍 More like this</button>
+      <button class="btn ghost" onclick="rate(-1)">👎 Not for me</button>
     </div>
   </section>
 
-  <!-- Add / scan -->
+  <!-- Cooking mode -->
+  <section class="screen" id="cookS">
+    <button class="back" onclick="go('rdetail')">‹ Recipe</button>
+    <h1 id="cName" style="font-size:22px"></h1>
+    <div class="meta" id="cProg"></div>
+    <div class="bar"><i id="cBar" style="background:var(--green)"></i></div>
+    <div class="card" style="margin-top:14px"><div class="step" id="cStep"></div></div>
+    <div class="row" style="gap:8px">
+      <button class="btn ghost" id="cPrev" onclick="stepBy(-1)">‹ Back</button>
+      <button class="btn" id="cNext" onclick="stepBy(1)">Next ›</button>
+    </div>
+    <p class="tip" id="cNote"></p>
+  </section>
+
+  <!-- Shopping list -->
+  <section class="screen" id="shop">
+    <button class="back" onclick="go('home')">‹ Fridge</button>
+    <h1>Shopping list</h1>
+    <p class="sub">Missing ingredients for the recipes you want to cook.</p>
+    <div class="row" style="gap:8px;margin-top:12px">
+      <input class="in" id="shopIn" placeholder="Add something…" onkeydown="if(event.key==='Enter')addShopManual()">
+      <button class="mini" style="padding:11px 14px" onclick="addShopManual()">Add</button>
+    </div>
+    <div class="card" style="margin-top:12px" id="shopList"></div>
+    <button class="btn ghost" onclick="clearBought()">Clear bought items</button>
+  </section>
+
+  <!-- Add groceries -->
   <section class="screen" id="add">
     <h1>Add groceries</h1>
-    <p class="sub">Scan your receipt or point the camera at items.</p>
-    <div class="scanbox" style="margin-top:14px" id="scanbox"><div class="scanline"></div><span>Point at receipt…</span></div>
-    <button class="btn" onclick="scan()">📷 Simulate scan</button>
-    <div id="scanResult"></div>
+    <div class="seg"><button class="on" data-m="scan" onclick="addMode('scan')">📷 Scan receipt</button><button data-m="manual" onclick="addMode('manual')">✍️ Add manually</button></div>
+    <div id="mScan">
+      <div class="scanbox" id="scanbox"><div class="scanline"></div><span>Point at receipt…</span></div>
+      <button class="btn" onclick="scan()">📷 Simulate scan</button>
+      <div id="scanResult"></div>
+    </div>
+    <div id="mManual" hidden>
+      <label class="f" for="mName">What is it?</label>
+      <input class="in" id="mName" placeholder="e.g. Strawberries" oninput="preview()">
+      <label class="f" for="mCat">Type of food</label>
+      <select class="in" id="mCat" onchange="preview()"></select>
+      <label class="f">Stored in</label>
+      <div class="chips" id="mLoc"></div>
+      <label class="f">Already opened?</label>
+      <div class="chips" id="mOpen"></div>
+      <div class="card" style="margin-top:14px"><div class="row"><div class="emoji" id="mEmoji"></div><div class="grow"><div class="meta">Predicted shelf life <span class="badge-ai">AI</span></div><div class="name" id="mDays"></div></div></div></div>
+      <button class="btn" id="mAdd" onclick="addManual()">Add to my fridge</button>
+    </div>
   </section>
 
   <!-- Insights -->
@@ -167,14 +282,27 @@ svg text{font-size:10px;fill:var(--mute)}
       <div class="why">📅 You cook most on Sundays — we'll queue recipes for then.</div></div>
   </section>
 
-  <!-- Profile -->
+  <!-- Settings -->
   <section class="screen" id="profile">
     <h1>Settings</h1>
     <div class="card">
+      <label class="f" for="uName" style="margin-top:0">Your name</label>
+      <input class="in" id="uName" placeholder="Optional" oninput="setName(this.value)">
       <div class="toggle">Expiry notifications <div class="sw" onclick="this.classList.toggle('off')"></div></div>
-      <div class="toggle">Vegetarian recipes only <div class="sw off" onclick="this.classList.toggle('off')"></div></div>
+      <div class="toggle">Vegetarian recipes only <div class="sw off" id="vegSw" onclick="toggleVeg(this)"></div></div>
       <div class="toggle">Use local climate data <div class="sw" onclick="this.classList.toggle('off')"></div></div>
-      <div class="toggle" style="border:0">Fridge temperature <b>4°C</b></div>
+      <div class="toggle" style="border:0"><div>Fridge temperature<div class="meta">Warmer fridges shorten shelf life</div></div>
+        <div class="stepper"><button onclick="setTemp(-1)" aria-label="Colder">−</button><b id="tempVal">4°C</b><button onclick="setTemp(1)" aria-label="Warmer">+</button></div></div>
+    </div>
+    <div class="card">
+      <div class="name">Avoid in recipes</div>
+      <div class="meta" style="margin:2px 0 8px">Allergies or ingredients you don't like. Matching recipes are hidden.</div>
+      <div class="chips" id="avoidChips"></div>
+    </div>
+    <div class="card">
+      <div class="name">Pantry staples</div>
+      <div class="meta" style="margin:2px 0 8px">Things that don't spoil and you always have. Recipes count them as ingredients you own.</div>
+      <div class="chips" id="stapleChips"></div>
     </div>
     <button class="btn ghost" onclick="showOnb()">Replay intro</button>
   </section>
@@ -191,82 +319,230 @@ svg text{font-size:10px;fill:var(--mute)}
 </div>
 
 <script>
+// Food categories: typical days in the fridge at 4°C, and how storage changes that
+const cats={
+ greens:{l:'Leafy greens',e:'🥬',days:5,pantry:.4},
+ veg:{l:'Vegetables',e:'🥕',days:7,pantry:.6},
+ fruit:{l:'Fruit',e:'🍎',days:6,pantry:.8},
+ meat:{l:'Meat & poultry',e:'🍗',days:2,pantry:.1},
+ fish:{l:'Fish & seafood',e:'🐟',days:1,pantry:.1},
+ dairy:{l:'Milk & yogurt',e:'🥛',days:7,pantry:.2},
+ cheese:{l:'Cheese',e:'🧀',days:10,pantry:.3},
+ eggs:{l:'Eggs',e:'🥚',days:21,pantry:.6},
+ bread:{l:'Bread & bakery',e:'🍞',days:4,pantry:1},
+ left:{l:'Leftovers',e:'🍲',days:3,pantry:.15},
+ other:{l:'Other',e:'🛒',days:7,pantry:.5},
+};
+const locF=(c,loc)=>loc==='freezer'?8:loc==='pantry'?cats[c].pantry:1;
+// b = predicted days at the item's original storage (loc0) at 4°C; d is recomputed from it
 const items=[
- {id:1,n:'Spinach',e:'🥬',loc:'fridge',bought:'Bought 4 days ago',d:1,why:'Leafy greens bought on a Thursday from your usual store typically last 5 days in your fridge. Humidity this week is high (78%), which shortens it by ~1 day.',tip:'Wrap in a dry paper towel and keep in the crisper drawer.'},
- {id:2,n:'Chicken breast',e:'🍗',loc:'fridge',bought:'Bought 2 days ago',d:2,why:'Raw poultry at 4°C. Package "use by" is in 3 days, but your fridge door opens often — we predict 2.',tip:'Freeze today if you won\'t cook it by tomorrow.'},
- {id:3,n:'Greek yogurt',e:'🥛',loc:'fridge',bought:'Opened yesterday',d:2,why:'Once opened, yogurt in your household lasts ~4 days on average (based on 11 past items).',tip:'Keep the lid tightly sealed; use a clean spoon.'},
- {id:4,n:'Tomatoes',e:'🍅',loc:'pantry',bought:'Bought 3 days ago',d:4,why:'Tomatoes ripen faster at room temperature in warm weather (forecast: 24°C).',tip:'Store stem-side down, away from bananas.'},
- {id:5,n:'Feta cheese',e:'🧀',loc:'fridge',bought:'Bought 5 days ago',d:9,why:'Brined cheese is stable; kept in its brine it lasts well beyond a week.',tip:'Keep it submerged in brine or salted water.'},
- {id:6,n:'Bananas',e:'🍌',loc:'pantry',bought:'Bought 1 day ago',d:5,why:'Currently slightly green. Ripening model predicts peak in 3 days, overripe in 5.',tip:'Separate them to slow ripening.'},
- {id:7,n:'Eggs',e:'🥚',loc:'fridge',bought:'Bought 6 days ago',d:16,why:'Refrigerated eggs keep 3–5 weeks.',tip:'Store in the carton on a middle shelf, not the door.'},
+ {id:1,n:'Spinach',e:'🥬',c:'greens',loc:'fridge',loc0:'fridge',open:false,bought:'Bought 4 days ago',b:1,why:'Leafy greens bought on a Thursday from your usual store typically last 5 days in your fridge. Humidity this week is high (78%), which shortens it by ~1 day.',tip:'Wrap in a dry paper towel and keep in the crisper drawer.'},
+ {id:2,n:'Chicken breast',e:'🍗',c:'meat',loc:'fridge',loc0:'fridge',open:false,bought:'Bought 2 days ago',b:2,why:'Raw poultry at fridge temperature. Package "use by" is in 3 days, but your fridge door opens often — we predict 2.',tip:'Freeze today if you won\'t cook it by tomorrow.'},
+ {id:3,n:'Greek yogurt',e:'🥛',c:'dairy',loc:'fridge',loc0:'fridge',open:true,bought:'Opened yesterday',b:2,why:'Once opened, yogurt in your household lasts ~4 days on average (based on 11 past items).',tip:'Keep the lid tightly sealed; use a clean spoon.'},
+ {id:4,n:'Tomatoes',e:'🍅',c:'veg',loc:'pantry',loc0:'pantry',open:false,bought:'Bought 3 days ago',b:4,why:'Tomatoes ripen faster at room temperature in warm weather (forecast: 24°C).',tip:'Store stem-side down, away from bananas.'},
+ {id:5,n:'Feta cheese',e:'🧀',c:'cheese',loc:'fridge',loc0:'fridge',open:false,bought:'Bought 5 days ago',b:9,why:'Brined cheese is stable; kept in its brine it lasts well beyond a week.',tip:'Keep it submerged in brine or salted water.'},
+ {id:6,n:'Bananas',e:'🍌',c:'fruit',loc:'pantry',loc0:'pantry',open:false,bought:'Bought 1 day ago',b:5,why:'Currently slightly green. Ripening model predicts peak in 3 days, overripe in 5.',tip:'Separate them to slow ripening.'},
+ {id:7,n:'Eggs',e:'🥚',c:'eggs',loc:'fridge',loc0:'fridge',open:false,bought:'Bought 6 days ago',b:16,why:'Refrigerated eggs keep 3–5 weeks.',tip:'Store in the carton on a middle shelf, not the door.'},
 ];
 const recipes=[
- {n:'Spinach & feta omelette',e:'🍳',bg:'#fff3d6',t:'15 min',m:96,uses:['Spinach','Feta cheese','Eggs'],other:['Olive oil','Pepper'],why:'Uses 3 items, including spinach (spoils tomorrow). You rated similar egg dishes 5★.'},
- {n:'Chicken souvlaki bowl',e:'🥙',bg:'#e3f1e8',t:'30 min',m:91,uses:['Chicken breast','Greek yogurt','Tomatoes'],other:['Pita','Onion','Oregano'],why:'Rescues chicken & yogurt before they spoil. Popular with people who cook like you.'},
- {n:'Tomato & spinach pasta',e:'🍝',bg:'#fde4de',t:'20 min',m:84,uses:['Tomatoes','Spinach'],other:['Pasta','Garlic','Parmesan'],why:'Quick weeknight dinner; you cook pasta every ~5 days.'},
- {n:'Banana yogurt smoothie',e:'🥤',bg:'#f1eafc',t:'5 min',m:72,uses:['Bananas','Greek yogurt'],other:['Honey','Ice'],why:'Great breakfast option — yogurt needs to be used within 2 days.'},
+ {n:'Spinach & feta omelette',e:'🍳',bg:'#fff3d6',min:15,veg:true,tags:['eggs','dairy'],taste:.95,uses:['Spinach','Feta cheese','Eggs'],other:['Olive oil','Pepper'],why:'You rated similar egg dishes 5★.',
+  steps:['Whisk 3 eggs with a pinch of salt and pepper.','Wilt the spinach in a little olive oil for about 1 minute.','Pour in the eggs and crumble the feta on top.','Cook 3–4 minutes on medium heat, fold and serve.']},
+ {n:'Chicken souvlaki bowl',e:'🥙',bg:'#e3f1e8',min:30,veg:false,tags:['meat','dairy','gluten'],taste:.9,uses:['Chicken breast','Greek yogurt','Tomatoes'],other:['Pita','Onion','Oregano'],why:'Popular with people who cook like you.',
+  steps:['Cut the chicken into cubes and marinate with oregano, olive oil and lemon for 10 minutes.','Grill or pan-fry for 8–10 minutes until cooked through.','Mix the yogurt with grated garlic and a pinch of salt for a quick sauce.','Slice the tomatoes and onion and warm the pita.','Assemble the bowl and top with the yogurt sauce.']},
+ {n:'Tomato & spinach pasta',e:'🍝',bg:'#fde4de',min:20,veg:true,tags:['gluten','dairy'],taste:.8,uses:['Tomatoes','Spinach'],other:['Pasta','Garlic','Parmesan'],why:'Quick weeknight dinner; you cook pasta every ~5 days.',
+  steps:['Boil the pasta in salted water.','Sauté sliced garlic, add the chopped tomatoes and cook for 8 minutes.','Stir in the spinach until it wilts.','Toss with the pasta and top with parmesan.']},
+ {n:'Banana yogurt smoothie',e:'🥤',bg:'#f1eafc',min:5,veg:true,tags:['dairy'],taste:.7,uses:['Bananas','Greek yogurt'],other:['Honey','Ice'],why:'You often have a quick breakfast on weekdays.',
+  steps:['Peel the bananas.','Blend with the yogurt, a spoon of honey and some ice for 30 seconds.','Serve right away.']},
+ {n:'Greek salad',e:'🥗',bg:'#e6f3dc',min:10,veg:true,tags:['dairy'],taste:.75,uses:['Tomatoes','Feta cheese','Cucumber'],other:['Olive oil','Onion','Olives'],why:'No cooking needed — good for warm days.',
+  steps:['Chop the tomatoes, cucumber and onion into chunks.','Add a handful of olives and the feta on top.','Drizzle with olive oil, sprinkle oregano and serve.']},
+ {n:'Banana pancakes',e:'🥞',bg:'#fdf0dc',min:20,veg:true,tags:['eggs','gluten'],taste:.7,uses:['Bananas','Eggs'],other:['Flour','Honey'],why:'A sweet way to rescue ripe bananas.',
+  steps:['Mash 2 ripe bananas in a bowl.','Whisk in 2 eggs and 4 tablespoons of flour.','Cook small pancakes in a hot pan, about 2 minutes per side.','Serve with honey.']},
 ];
+const avoidOpts={dairy:'🥛 Dairy',eggs:'🥚 Eggs',gluten:'🌾 Gluten',meat:'🥩 Meat'};
+const avoid=new Set(),staples=new Set(['Olive oil','Pepper','Garlic','Honey']);
+let shopList=[],temp=4,vegOnly=false,userName='Alex',rf='all',ingFilter=null,step=0,nextId=20;
 let cur=items[0],curR=recipes[0];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byName=n=>items.find(i=>i.n.toLowerCase()===n.toLowerCase());
+
+// --- prediction model (simulated) ---
+const tempF=()=>Math.max(.4,1-(temp-4)*.12);
+function days(i){let d=i.b*locF(i.c,i.loc)/locF(i.c,i.loc0);if(i.loc==='fridge')d*=tempF();if(i.open&&!i.open0)d*=.6;return Math.max(1,Math.min(90,Math.round(d)))}
 const pill=d=>d<=2?['p-red',d<=1?'Tomorrow':d+' days']:d<=5?['p-amber',d+' days']:['p-green',d+' days'];
 const col=d=>d<=2?'var(--red)':d<=5?'var(--amber)':'var(--green)';
 
-function renderItems(f='all'){
- const list=items.filter(i=>f==='all'||(f==='soon'?i.d<=2:i.loc===f)).sort((a,b)=>a.d-b.d);
- document.getElementById('itemList').innerHTML=list.map(i=>{const[c,l]=pill(i.d);const pct=Math.max(6,100-i.d*6);
-  return `<div class="card" style="cursor:pointer" onclick="openItem(${i.id})"><div class="row"><div class="emoji">${i.e}</div><div class="grow"><div class="name">${i.n}</div><div class="meta">${i.bought} · ${i.loc}</div></div><span class="pill ${c}">${l}</span></div><div class="bar"><i style="width:${pct}%;background:${col(i.d)}"></i></div></div>`}).join('');
+function renderItems(){
+ const f=document.querySelector('#filters .chip.on').dataset.f;
+ const list=items.filter(i=>f==='all'||(f==='soon'?days(i)<=2:i.loc===f)).sort((a,b)=>days(a)-days(b));
+ $('itemList').innerHTML=list.length?list.map(i=>{const d=days(i),[c,l]=pill(d),pct=Math.max(6,Math.min(100,d/14*100));
+  return `<div class="card" style="cursor:pointer" role="button" tabindex="0" onclick="openItem(${i.id})"><div class="row"><div class="emoji">${i.e}</div><div class="grow"><div class="name">${esc(i.n)}</div><div class="meta">${i.bought} · ${i.loc}${i.open?' · opened':''}</div></div><span class="pill ${c}">${l}</span></div><div class="bar" title="Freshness left"><i style="width:${pct}%;background:${col(d)}"></i></div></div>`}).join('')
+  :'<div class="empty">Nothing here. Tap <b>+</b> to add groceries.</div>';
+ const n=items.filter(i=>days(i)<=2).length;
+ $('heroNote').textContent=n?`${n} item${n>1?'s':''} need${n>1?'':'s'} attention in the next 48h`:'Nothing urgent — nice work!';
 }
 function openItem(id){
- cur=items.find(i=>i.id===id);const[c,l]=pill(cur.d);
- dEmoji.textContent=cur.e;dName.textContent=cur.n;dMeta.textContent=cur.bought+' · '+cur.loc;
- dDays.textContent=cur.d===1?'1 day':cur.d+' days';dPill.className='pill '+c;dPill.textContent=cur.d<=2?'Use soon':cur.d<=5?'This week':'Fresh';
- dWhy.textContent=cur.why;dTip.textContent=cur.tip;
+ cur=items.find(i=>i.id===id);renderDetail();go('detail');
+}
+function renderDetail(){
+ const d=days(cur),[c]=pill(d);
+ $('dEmoji').textContent=cur.e;$('dName').textContent=cur.n;$('dMeta').textContent=cur.bought+' · '+cur.loc+(cur.open?' · opened':'');
+ $('dDays').textContent=d===1?'1 day':d+' days';$('dPill').className='pill '+c;$('dPill').textContent=d<=2?'Use soon':d<=5?'This week':'Fresh';
+ let why=cur.why;
+ if(cur.loc!==cur.loc0)why+=` Moved to the ${cur.loc}: ${cur.loc==='freezer'?'freezing pauses spoilage for weeks':locF(cur.c,cur.loc)>locF(cur.c,cur.loc0)?'this slows spoilage':'this speeds up spoilage'}.`;
+ if(cur.open&&!cur.open0)why+=' Opened packaging cuts the remaining time by ~40%.';
+ if(cur.loc==='fridge'&&temp!==4)why+=` Your fridge is set to ${temp}°C, which ${temp>4?'shortens':'extends'} the forecast.`;
+ $('dWhy').textContent=why;$('dTip').textContent=cur.tip;
+ $('dLoc').innerHTML=['fridge','pantry','freezer'].map(l=>`<button class="mini ${cur.loc===l?'on':''}" onclick="editItem('loc','${l}')">${{fridge:'🧊 Fridge',pantry:'🗄 Pantry',freezer:'❄️ Freezer'}[l]}</button>`).join('');
+ $('dOpen').innerHTML=[[false,'Sealed'],[true,'Opened']].map(([v,l])=>`<button class="mini ${cur.open===v?'on':''}" onclick="editItem('open',${v})">${l}</button>`).join('');
  // freshness curve
- let pts=[],W=300,H=100;for(let x=0;x<=7;x+=.25){const p=1/(1+Math.exp(2.2*(x-cur.d)));pts.push([12+x/7*W*.95,10+(1-p)*H])}
+ let pts=[],W=300,H=100;for(let x=0;x<=7;x+=.25){const p=1/(1+Math.exp(2.2*(x-d)));pts.push([12+x/7*W*.95,10+(1-p)*H])}
  const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
- const sx=12+Math.min(cur.d,7)/7*W*.95;
- dChart.innerHTML=`<path d="${path} L${pts.at(-1)[0]},110 L12,110Z" fill="${col(cur.d)}" opacity=".12"/><path d="${path}" fill="none" stroke="${col(cur.d)}" stroke-width="3"/>
- ${cur.d<=7?`<line x1="${sx}" x2="${sx}" y1="8" y2="110" stroke="${col(cur.d)}" stroke-dasharray="4 3"/><text x="${sx+4}" y="18">50% spoil risk</text>`:''}
- ${[0,1,2,3,4,5,6,7].map(d=>`<text x="${12+d/7*W*.95-4}" y="125">${d?'+'+d+'d':'Now'}</text>`).join('')}`;
- go('detail');
+ const sx=12+Math.min(d,7)/7*W*.95;
+ $('dChart').innerHTML=`<path d="${path} L${pts.at(-1)[0]},110 L12,110Z" fill="${col(d)}" opacity=".12"/><path d="${path}" fill="none" stroke="${col(d)}" stroke-width="3"/>
+ ${d<=7?`<line x1="${sx}" x2="${sx}" y1="8" y2="110" stroke="${col(d)}" stroke-dasharray="4 3"/><text x="${sx+4}" y="18">50% spoil risk</text>`:''}
+ ${[0,1,2,3,4,5,6,7].map(k=>`<text x="${12+k/7*W*.95-4}" y="125">${k?'+'+k+'d':'Now'}</text>`).join('')}`;
+}
+function editItem(k,v){const before=days(cur);cur[k]=v;renderDetail();renderItems();renderRecipes();const after=days(cur);
+ toast(after===before?'Saved':`Forecast updated: ${before} → ${after} days`)}
+
+// --- recommender (simulated) ---
+function score(r){
+ const all=r.uses.concat(r.other),have=all.filter(n=>byName(n)||staples.has(n)).length;
+ const inF=r.uses.map(byName).filter(Boolean);
+ const urgItem=inF.slice().sort((a,b)=>days(a)-days(b))[0];
+ const urg=urgItem?Math.max(0,1-(days(urgItem)-1)/9):0,cov=have/all.length;
+ return {urg,cov,taste:r.taste,have,total:all.length,urgItem,used:inF.length,m:Math.round(100*(.45*urg+.3*cov+.25*r.taste))};
+}
+function visibleRecipes(){
+ return recipes.filter(r=>{const s=score(r);
+  if(vegOnly&&!r.veg)return false;
+  if(r.tags.some(t=>avoid.has(t)))return false;
+  if(ingFilter&&!r.uses.concat(r.other).some(u=>u.toLowerCase()===ingFilter.toLowerCase()))return false;
+  if(rf==='quick')return r.min<=20;
+  if(rf==='veg')return r.veg;
+  if(rf==='three')return s.used>=3;
+  return true}).sort((a,b)=>score(b).m-score(a).m);
 }
 function renderRecipes(){
- recipeList.innerHTML=recipes.map((r,i)=>`<div class="card recipe" style="cursor:pointer" onclick="openRecipe(${i})"><div class="img" style="background:${r.bg}">${r.e}</div><div class="body"><div class="row"><div class="grow name">${r.n}</div><span class="match">${r.m}% match</span></div><div class="meta">${r.t} · uses ${r.uses.length} of your items</div><div class="meta" style="margin-top:4px">${r.uses.map(u=>items.find(i=>i.n===u).e+' '+u).join(' · ')}</div></div></div>`).join('');
+ const hidden=[vegOnly&&'vegetarian only',...[...avoid].map(a=>'no '+a)].filter(Boolean);
+ $('rBanner').innerHTML=(ingFilter?`<div class="banner">Recipes with <b>${esc(ingFilter)}</b><button class="mini" onclick="recipesFor(null)">✕ Clear</button></div>`:'')
+  +(hidden.length?`<div class="meta" style="margin-bottom:8px">From your settings: ${hidden.join(', ')}</div>`:'');
+ const list=visibleRecipes();
+ $('recipeList').innerHTML=list.length?list.map(r=>{const s=score(r),i=recipes.indexOf(r);
+  return `<div class="card recipe" style="cursor:pointer" role="button" tabindex="0" onclick="openRecipe(${i})"><div class="img" style="background:${r.bg}">${r.e}</div><div class="body"><div class="row"><div class="grow name">${r.n}</div><span class="match">${s.m}% match</span></div><div class="meta">${r.min} min · uses ${s.used} of your items${r.veg?' · 🌱 vegetarian':''}</div><div class="meta" style="margin-top:4px">${r.uses.map(u=>{const it=byName(u);return it?it.e+' '+u:'🛒 '+u}).join(' · ')}</div></div></div>`}).join('')
+  :`<div class="empty">No recipes match these filters.<br><button class="mini" style="margin-top:10px" onclick="resetRecipeFilters()">Show all recipes</button></div>`;
 }
-function openRecipe(i){
- curR=recipes[i];rImg.textContent=curR.e;rImg.style.background=curR.bg;rName.textContent=curR.n;rMeta.textContent=curR.t+' · '+curR.m+'% match for you';
- rWhy.innerHTML='<b>Why we recommend it:</b> '+curR.why;
- rIng.innerHTML=curR.uses.map(u=>{const it=items.find(x=>x.n===u);const[c,l]=pill(it.d);return `<div class="row" style="padding:6px 0"><span>${it.e}</span><div class="grow">${u}</div><span class="pill ${c}">${l}</span></div>`}).join('')+curR.other.map(o=>`<div class="row" style="padding:6px 0;color:var(--mute)"><span>🛒</span><div class="grow">${o}</div><span class="meta">in pantry?</span></div>`).join('');
- go('rdetail');
+function resetRecipeFilters(){ingFilter=null;setRF('all')}
+function setRF(v){rf=v;document.querySelectorAll('#rFilters .chip').forEach(x=>x.classList.toggle('on',x.dataset.r===v));renderRecipes()}
+function recipesFor(n){ingFilter=n;rf='all';document.querySelectorAll('#rFilters .chip').forEach(x=>x.classList.toggle('on',x.dataset.r==='all'));renderRecipes();go('recipes')}
+function openRecipe(i){curR=recipes[i];renderRecipe();go('rdetail')}
+function renderRecipe(){
+ const r=curR,s=score(r);
+ $('rImg').textContent=r.e;$('rImg').style.background=r.bg;$('rName').textContent=r.n;$('rMeta').textContent=r.min+' min · '+s.m+'% match for you'+(r.veg?' · 🌱 vegetarian':'');
+ $('rWhy').innerHTML='<b>Why we recommend it:</b> '+(s.urgItem?`Uses ${s.urgItem.n.toLowerCase()}, which spoils ${days(s.urgItem)<=1?'tomorrow':'in '+days(s.urgItem)+' days'}. `:'')+r.why;
+ $('rPct').textContent=s.m+'%';
+ const rowS=(l,v,w,t)=>`<div class="score"><span>${l} <span class="meta">×${w}</span></span><div class="bar"><i style="width:${Math.round(v*100)}%;background:var(--green)"></i></div><b>${Math.round(v*100)}</b></div><div class="meta" style="margin-left:94px">${t}</div>`;
+ $('rScore').innerHTML=rowS('Urgency',s.urg,.45,s.urgItem?`${s.urgItem.n} spoils in ${days(s.urgItem)} day${days(s.urgItem)>1?'s':''}`:'None of your items are expiring')
+  +rowS('You have',s.cov,.3,`${s.have} of ${s.total} ingredients (fridge + pantry staples)`)
+  +rowS('Your taste',s.taste,.25,'From your ratings and 👍/👎 feedback');
+ const missing=[];
+ $('rIng').innerHTML=r.uses.map(u=>{const it=byName(u);if(it){const[c,l]=pill(days(it));return `<div class="row" style="padding:6px 0"><span>${it.e}</span><div class="grow">${u}</div><span class="pill ${c}">${l}</span></div>`}
+   missing.push(u);return ingRow(u,'not in fridge')}).join('')
+  +r.other.map(o=>{if(staples.has(o))return `<div class="row" style="padding:6px 0"><span>🗄</span><div class="grow">${o}</div><button class="mini on" onclick="toggleStaple('${o}')">✓ Have it</button></div>`;
+   missing.push(o);return ingRow(o,null)}).join('');
+ const toAdd=missing.filter(m=>!onList(m));
+ $('rMissing').disabled=!toAdd.length;$('rMissing').textContent=missing.length?(toAdd.length?`🛒 Add ${toAdd.length} missing to shopping list`:'✓ Missing items are on your list'):'✓ You have everything';
 }
-function go(s){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('active',e.id===s));
- const tab={detail:'home',rdetail:'recipes'}[s]||s;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.s===tab));
- document.querySelector('#'+s).scrollTop=0}
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>go(t.dataset.s));
-document.querySelectorAll('#filters .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');renderItems(c.dataset.f)});
-document.querySelectorAll('#rFilters .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#rFilters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');toast('Filter applied (mockup)')});
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
-function removeCur(msg){const i=items.indexOf(cur);if(i>-1)items.splice(i,1);renderItems();go('home');toast(msg)}
-function markUsed(){removeCur('🎉 Nice! '+cur.n+' saved from the bin.')}
-function markTossed(){removeCur('Thanks — we\'ll predict '+cur.n.toLowerCase()+' more carefully next time.')}
-function cook(){toast('👩‍🍳 Enjoy! Ingredients will be removed from your fridge.')}
+const onList=n=>shopList.some(s=>s.n.toLowerCase()===n.toLowerCase());
+function ingRow(n,note){return `<div class="row" style="padding:6px 0;color:var(--mute)"><span>🛒</span><div class="grow">${n}${note?` <span class="meta">· ${note}</span>`:''}</div>${note?'':`<button class="mini" onclick="toggleStaple('${n}')">Have it</button>`}<button class="mini ${onList(n)?'on':''}" onclick="toggleShop('${n}')">${onList(n)?'✓ On list':'+ List'}</button></div>`}
+function toggleStaple(n){staples.has(n)?staples.delete(n):staples.add(n);renderRecipe();renderRecipes();renderSettings();toast(staples.has(n)?`${n} saved to your pantry staples`:`${n} removed from pantry staples`)}
+function toggleShop(n){onList(n)?shopList=shopList.filter(s=>s.n.toLowerCase()!==n.toLowerCase()):shopList.push({n,done:false});renderRecipe();renderShop()}
+function addMissing(){const r=curR,miss=r.uses.filter(u=>!byName(u)).concat(r.other.filter(o=>!staples.has(o))).filter(m=>!onList(m));
+ miss.forEach(n=>shopList.push({n,done:false}));renderRecipe();renderShop();toast(`🛒 Added ${miss.length} item${miss.length>1?'s':''} to your shopping list`)}
+function rate(v){curR.taste=Math.max(.3,Math.min(1,curR.taste+v*.1));renderRecipe();renderRecipes();toast(v>0?'👍 We\'ll show more like this':'👎 Got it — fewer like this')}
+
+// --- cooking mode ---
+function startCook(){step=0;$('cName').textContent=curR.e+' '+curR.n;renderStep();go('cookS')}
+function renderStep(){const st=curR.steps,last=step===st.length-1;
+ $('cProg').textContent=`Step ${step+1} of ${st.length}`;$('cBar').style.width=((step+1)/st.length*100)+'%';$('cStep').textContent=st[step];
+ $('cPrev').disabled=step===0;$('cNext').textContent=last?'✓ Done cooking':'Next ›';
+ const used=curR.uses.filter(byName);$('cNote').textContent=last&&used.length?`Finishing removes ${used.join(', ')} from your fridge.`:''}
+function stepBy(k){if(k>0&&step===curR.steps.length-1)return finishCook();step=Math.max(0,step+k);renderStep()}
+function finishCook(){const used=curR.uses.map(byName).filter(Boolean);used.forEach(it=>items.splice(items.indexOf(it),1));
+ renderItems();renderRecipes();go('home');toast(used.length?`👩‍🍳 Enjoy! Removed ${used.length} item${used.length>1?'s':''} from your fridge.`:'👩‍🍳 Enjoy your meal!')}
+
+// --- shopping list ---
+function renderShop(){
+ $('shopList').innerHTML=shopList.length?shopList.map((s,i)=>`<div class="check ${s.done?'done':''}" role="checkbox" aria-checked="${s.done}" tabindex="0" onclick="shopList[${i}].done=!shopList[${i}].done;renderShop()"><span class="box">✓</span><div class="grow">${esc(s.n)}</div></div>`).join('')
+  :'<div class="empty" style="padding:16px">Your list is empty. Add missing ingredients from any recipe.</div>';
+ const n=shopList.filter(s=>!s.done).length;$('shopCount').hidden=!n;$('shopCount').textContent=n;
+}
+function addShopManual(){const v=$('shopIn').value.trim();if(!v)return;if(!onList(v))shopList.push({n:v,done:false});$('shopIn').value='';renderShop()}
+function clearBought(){const n=shopList.filter(s=>s.done).length;shopList=shopList.filter(s=>!s.done);renderShop();toast(n?`Cleared ${n} item${n>1?'s':''}`:'Tick items as you buy them')}
+
+// --- add groceries ---
+let mLoc='fridge',mOpen=false;
+function addMode(m){document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('mScan').hidden=m!=='scan';$('mManual').hidden=m!=='manual';if(m==='manual')preview()}
+function preview(){
+ $('mLoc').innerHTML=['fridge','pantry','freezer'].map(l=>`<button class="mini ${mLoc===l?'on':''}" onclick="mLoc='${l}';preview()">${{fridge:'🧊 Fridge',pantry:'🗄 Pantry',freezer:'❄️ Freezer'}[l]}</button>`).join('');
+ $('mOpen').innerHTML=[[false,'Sealed'],[true,'Opened']].map(([v,l])=>`<button class="mini ${mOpen===v?'on':''}" onclick="mOpen=${v};preview()">${l}</button>`).join('');
+ const it=draft();$('mEmoji').textContent=it.e;const d=days(it);$('mDays').textContent=`${d} day${d>1?'s':''} · ${cats[it.c].l}, ${mLoc}${mOpen?', opened':''}`;
+ $('mAdd').disabled=!$('mName').value.trim();
+}
+function draft(){const c=$('mCat').value;return {id:nextId,n:$('mName').value.trim()||cats[c].l,e:cats[c].e,c,loc:mLoc,loc0:'fridge',open:mOpen,open0:false,bought:'Added today',b:cats[c].days,
+ why:`Based on typical shelf life for ${cats[c].l.toLowerCase()} in households like yours. We'll refine it as you mark items used or tossed.`,tip:'Mark it as used or tossed so we learn your kitchen.'}}
+function addManual(){if(!$('mName').value.trim())return;const it=draft();nextId++;items.push(it);$('mName').value='';mOpen=false;
+ document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));renderItems();renderRecipes();go('home');toast(`Added ${it.n} · forecast ${days(it)} days`)}
 function scan(){
- scanbox.querySelector('span').textContent='Reading receipt…';
- setTimeout(()=>{scanbox.querySelector('span').textContent='✓ 3 items found';
+ $('scanbox').querySelector('span').textContent='Reading receipt…';
+ setTimeout(()=>{$('scanbox').querySelector('span').textContent='✓ 3 items found';
   const found=[['🥒','Cucumber',6],['🫐','Blueberries',4],['🥩','Ground beef',2]];
-  scanResult.innerHTML='<h2>Detected items <span class="badge-ai">AI</span></h2>'+found.map(([e,n,d])=>{const[c,l]=pill(d);return `<div class="card"><div class="row"><div class="emoji">${e}</div><div class="grow"><div class="name">${n}</div><div class="meta">Predicted shelf life</div></div><span class="pill ${c}">${l}</span></div></div>`}).join('')+'<button class="btn" onclick="addScanned()">Add all to fridge</button>';
+  $('scanResult').innerHTML='<h2>Detected items <span class="badge-ai">AI</span></h2>'+found.map(([e,n,d])=>{const[c,l]=pill(d);return `<div class="card"><div class="row"><div class="emoji">${e}</div><div class="grow"><div class="name">${n}</div><div class="meta">Predicted shelf life</div></div><span class="pill ${c}">${l}</span></div></div>`}).join('')
+   +'<button class="btn" onclick="addScanned()">Add all to fridge</button><p class="tip">Something missing? Switch to <b>Add manually</b>.</p>';
  },1200)}
 let added=false;
-function addScanned(){if(!added){items.push({id:8,n:'Cucumber',e:'🥒',loc:'fridge',bought:'Bought today',d:6,why:'Cucumbers last ~1 week refrigerated.',tip:'Wrap individually.'},{id:9,n:'Blueberries',e:'🫐',loc:'fridge',bought:'Bought today',d:4,why:'Berries mould quickly; based on season and store.',tip:'Don\'t wash until eating.'},{id:10,n:'Ground beef',e:'🥩',loc:'fridge',bought:'Bought today',d:2,why:'Minced meat spoils fastest of all meats.',tip:'Freeze in flat portions.'});added=true}
- renderItems();scanResult.innerHTML='';scanbox.querySelector('span').textContent='Point at receipt…';go('home');toast('Added 3 items with forecasts')}
+function addScanned(){if(!added){items.push({id:8,n:'Cucumber',e:'🥒',c:'veg',loc:'fridge',loc0:'fridge',open:false,bought:'Bought today',b:6,why:'Cucumbers last ~1 week refrigerated.',tip:'Wrap individually.'},{id:9,n:'Blueberries',e:'🫐',c:'fruit',loc:'fridge',loc0:'fridge',open:false,bought:'Bought today',b:4,why:'Berries mould quickly; based on season and store.',tip:'Don\'t wash until eating.'},{id:10,n:'Ground beef',e:'🥩',c:'meat',loc:'fridge',loc0:'fridge',open:false,bought:'Bought today',b:2,why:'Minced meat spoils fastest of all meats.',tip:'Freeze in flat portions.'});added=true}
+ renderItems();renderRecipes();$('scanResult').innerHTML='';$('scanbox').querySelector('span').textContent='Point at receipt…';go('home');toast('Added 3 items with forecasts')}
+
+// --- settings ---
+function renderSettings(){
+ $('avoidChips').innerHTML=Object.entries(avoidOpts).map(([k,l])=>`<button class="chip ${avoid.has(k)?'on':''}" onclick="toggleAvoid('${k}')">${l}</button>`).join('');
+ $('stapleChips').innerHTML=[...staples].map(s=>`<button class="chip" onclick="toggleStaple('${s}')">${s} ✕</button>`).join('')||'<span class="meta">None yet — tap "Have it" on a recipe ingredient.</span>';
+}
+function toggleAvoid(k){avoid.has(k)?avoid.delete(k):avoid.add(k);renderSettings();renderRecipes();toast(`Recipes updated: ${visibleRecipes().length} match your preferences`)}
+function toggleVeg(el){el.classList.toggle('off');vegOnly=!el.classList.contains('off');renderRecipes();toast(vegOnly?'🌱 Showing vegetarian recipes only':'Showing all recipes')}
+function setTemp(k){const t=Math.max(1,Math.min(8,temp+k));if(t===temp)return toast('Fridges should stay between 1°C and 8°C');temp=t;$('tempVal').textContent=temp+'°C';renderItems();renderRecipes();
+ toast(temp>5?'⚠️ Above 5°C food spoils faster — forecasts shortened':temp<4?'Colder fridge — forecasts extended':'Forecasts updated')}
+function setName(v){userName=v.trim();greet()}
+function greet(){const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';$('greet').textContent=userName?`${g}, ${userName}`:g;
+ $('clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+
+// --- navigation ---
+function go(s){closeOnb();document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('active',e.id===s));
+ const tab={detail:'home',shop:'home',rdetail:'recipes',cookS:'recipes',add:''}[s]??s;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.s===tab));
+ $(s).scrollTop=0}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>go(t.dataset.s));
+document.querySelectorAll('#filters .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');renderItems()});
+document.querySelectorAll('#rFilters .chip').forEach(c=>c.onclick=()=>setRF(c.dataset.r));
+// Enter / Space activate clickable cards for keyboard users
+document.addEventListener('keydown',e=>{const el=e.target;if((e.key==='Enter'||e.key===' ')&&el.matches('[role=button],[role=checkbox]')){e.preventDefault();el.click()}});
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+function removeCur(msg){const i=items.indexOf(cur);if(i>-1)items.splice(i,1);renderItems();renderRecipes();go('home');toast(msg)}
+function markUsed(){removeCur('🎉 Nice! '+cur.n+' saved from the bin.')}
+function markTossed(){removeCur('Thanks — we\'ll predict '+cur.n.toLowerCase()+' more carefully next time.')}
 // waste chart
-(()=>{const v=[1.4,1.2,1.1,0.9,0.95,0.85];wasteChart.innerHTML=v.map((x,i)=>`<rect x="${20+i*50}" y="${100-x*60}" width="30" height="${x*60}" rx="6" fill="${i===5?'var(--green)':'#bfd9c8'}"/><text x="${22+i*50}" y="114">W${i+1}</text><text x="${20+i*50}" y="${95-x*60}">${x}kg</text>`).join('')})();
+(()=>{const v=[1.4,1.2,1.1,0.9,0.95,0.85];$('wasteChart').innerHTML=v.map((x,i)=>`<rect x="${20+i*50}" y="${100-x*60}" width="30" height="${x*60}" rx="6" fill="${i===5?'var(--green)':'#bfd9c8'}"/><text x="${22+i*50}" y="114">W${i+1}</text><text x="${20+i*50}" y="${95-x*60}">${x}kg</text>`).join('')})();
 // onboarding
-const onb=[['🥬','Meet Fridgecast','Like a weather forecast — but for the food in your fridge.'],['🔮','Know before it spoils','Our model predicts how many days each item has left, based on type, storage, weather and your habits.'],['🍳','Cook what matters','Get recipe recommendations that use what\'s about to expire — tailored to your taste.']];
+const onb=[['🥬','Meet Fridgecast','Like a weather forecast — but for the food in your fridge.'],['🔮','Know before it spoils','Our model predicts how many days each item has left, based on type, storage, temperature and your habits.'],['🍳','Cook what matters','Get recipe recommendations that use what\'s about to expire — tailored to your taste, allergies and what\'s in your pantry.']];
 let oi=0;
-function nextOnb(){oi++;if(oi>=onb.length)return closeOnb();const[i,t,x]=onb[oi];onbIcon.textContent=i;onbTitle.textContent=t;onbText.textContent=x;document.querySelectorAll('#onbDots i').forEach((d,k)=>d.classList.toggle('on',k===oi))}
-function closeOnb(){document.getElementById('onb').style.display='none'}
-function showOnb(){oi=-1;document.getElementById('onb').style.display='flex';nextOnb()}
-renderItems();renderRecipes();
+function nextOnb(){oi++;if(oi>=onb.length)return closeOnb();const[i,t,x]=onb[oi];$('onbIcon').textContent=i;$('onbTitle').textContent=t;$('onbText').textContent=x;document.querySelectorAll('#onbDots i').forEach((d,k)=>d.classList.toggle('on',k===oi))}
+function closeOnb(){$('onb').style.display='none'}
+function showOnb(){oi=-1;$('onb').style.display='flex';nextOnb()}
+items.forEach(i=>i.open0=i.open);
+$('mCat').innerHTML=Object.entries(cats).map(([k,c])=>`<option value="${k}">${c.e} ${c.l}</option>`).join('');
+$('uName').value=userName;
+greet();renderItems();renderRecipes();renderShop();renderSettings();
 </script>
 </body>
 </html>
